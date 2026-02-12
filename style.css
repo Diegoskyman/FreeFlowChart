@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* --- Sidebar --- */
+#sidebar {
+  width: 220px;
+  background: #1e293b;
+  border-right: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+#sidebar h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.tool-section h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+
+/* Tools */
+.tools {
+  display: flex;
+  gap: 4px;
+}
+
+.tool-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.65rem;
+  transition: all 0.15s;
+}
+
+.tool-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.tool-btn.active {
+  background: #0ea5e9;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+
+/* Node palette */
+.node-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  cursor: grab;
+  transition: all 0.15s;
+}
+
+.palette-item:hover {
+  border-color: #0ea5e9;
+  background: #1a2740;
+}
+
+.palette-item:active {
+  cursor: grabbing;
+}
+
+.palette-item svg {
+  width: 40px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.palette-item span {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-btn {
+  padding: 8px 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s;
+}
+
+.action-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.action-btn.primary {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #fff;
+}
+
+.action-btn.primary:hover {
+  background: #0284c7;
+}
+
+/* --- Canvas area --- */
+#canvas-area {
+  flex: 1;
+  position: relative;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+  cursor: default;
+}
+
+/* Text input overlay */
+#text-input,
+#label-input {
+  position: absolute;
+  background: #1e293b;
+  border: 2px solid #0ea5e9;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 14px;
+  padding: 6px 10px;
+  text-align: center;
+  outline: none;
+  z-index: 10;
+  min-width: 120px;
+}
+
+#label-input {
+  font-size: 12px;
+  min-width: 80px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Cursor modes */
+#canvas-area.mode-connect #canvas {
+  cursor: crosshair;
+}
+
+#canvas-area.mode-delete #canvas {
+  cursor: not-allowed;
+}
+
+#canvas-area.mode-select #canvas {
+  cursor: default;
+}
+
+#canvas-area.dragging #canvas {
+  cursor: grabbing;
+}
